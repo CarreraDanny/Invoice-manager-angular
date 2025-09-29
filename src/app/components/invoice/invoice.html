@@ -1,0 +1,62 @@
+<div class="invoice-container">
+  <header>
+    <h1>Factura: {{ invoice.nombre }}</h1>
+    <p><strong>ID:</strong> {{ invoice.id }}</p>
+  </header>
+   <!-- 🔹 Aquí insertamos el formulario -->
+  <app-form-item (itemCreated)="addItem($event)"></app-form-item>
+
+  <section class="client-company">
+    <div class="client">
+      <h2>Cliente</h2>
+      <p><strong>Nombre:</strong> {{ invoice.cliente.nombre }} {{ invoice.cliente.apellido }}</p>
+      <p><strong>Email:</strong> {{ invoice.cliente.email }}</p>
+      <p><strong>Dirección:</strong> {{ invoice.cliente.address.calle }}, {{ invoice.cliente.address.numero }},
+        {{ invoice.cliente.address.ciudad }}, {{ invoice.cliente.address.pais }}</p>
+    </div>
+
+    <div class="company">
+      <h2>Compañía</h2>
+      <p><strong>Nombre:</strong> {{ invoice.compania.nombre }}</p>
+      <p><strong>Número Fiscal:</strong> {{ invoice.compania.numeroFiscal }}</p>
+    </div>
+  </section>
+
+ <section class="items">
+  <h2>Productos</h2>
+  <!-- Mostrar tabla solo si hay items -->
+  <table *ngIf="invoice.items.length > 0; else noItems">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Producto</th>
+        <th>Precio</th>
+        <th>Cantidad</th>
+        <th>Total</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of invoice.items">
+        <td>{{ item.id }}</td>
+        <td>{{ item.producto }}</td>
+        <td>{{ item.precio | currency:'USD' }}</td>
+        <td>{{ item.cantidad }}</td>
+        <td>{{ item.total() | currency:'USD' }}</td>
+        <td>
+          <button (click)="removeItem(item.id)">❌ Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 🔹 Si no hay productos, aparece este mensaje -->
+  <ng-template #noItems>
+    <p class="no-products">No existen productos en tu factura</p>
+  </ng-template>
+</section>
+
+<footer *ngIf="invoice.items.length > 0">
+  <h3>Total Factura: {{ totalFactura | number:'1.2-2' }} USD</h3>
+</footer>
+</div>

@@ -1,0 +1,87 @@
+.invoice-container {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 25px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-family: 'Arial', sans-serif;
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+header h1 {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 10px;
+  font-size: 28px;
+}
+
+header p {
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.client-company {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.client, .company {
+  width: 45%;
+}
+
+h2 {
+  color: #34495e;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 5px;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+p {
+  margin: 5px 0;
+}
+
+.items table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.items th, .items td {
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: left;
+}
+
+.items th {
+  background-color: #f0f0f0;
+  font-weight: bold;
+}
+
+.items tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+footer {
+  text-align: right;
+  margin-top: 20px;
+}
+
+footer h3 {
+  font-size: 20px;
+  color: #e74c3c;
+  font-weight: bold;
+}
+.no-products {
+  margin-top: 15px;
+  padding: 10px;
+  background-color: #ffe6e6;
+  border: 1px solid #ff4d4d;
+  color: #b30000;
+  font-weight: bold;
+  text-align: center;
+  border-radius: 5px;
+}
